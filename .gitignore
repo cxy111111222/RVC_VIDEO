@@ -1,0 +1,41 @@
+# Virtual environment
+venv/
+rvc_venv/
+venv_rvc/
+.env
+
+# Model files (large weights)
+*.pth
+*.index
+assets/weights/
+pth/
+
+# Cache and temporary files
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Audio files
+*.wav
+*.mp3
+*.ogg
+
+# Python environment
+*.egg-info/
+.pytest_cache/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System
+$RECYCLE.BIN/
