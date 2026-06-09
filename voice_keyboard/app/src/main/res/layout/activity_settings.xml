@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="RVC 变声键盘"
+        android:textSize="22sp"
+        android:textColor="#1A1A2E"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="连接电脑RVC API，按语音键变声后发送"
+        android:textSize="13sp"
+        android:textColor="#888"
+        android:layout_marginBottom="24dp" />
+
+    <!-- 权限状态 -->
+    <TextView
+        android:id="@+id/tvPermStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="检测中…"
+        android:textSize="13sp"
+        android:textColor="#FF4444"
+        android:layout_marginBottom="4dp" />
+
+    <Button
+        android:id="@+id/btnGrantPerm"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:text="授予录音权限"
+        android:textSize="13sp"
+        android:backgroundTint="#FF9800"
+        android:layout_marginBottom="4dp" />
+
+    <!-- 无障碍状态 -->
+    <TextView
+        android:id="@+id/tvAccessibilityStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="检测中…"
+        android:textSize="13sp"
+        android:textColor="#FF4444"
+        android:layout_marginTop="4dp" />
+
+    <Button
+        android:id="@+id/btnEnableAccessibility"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:text="开启无障碍服务（自动发送）"
+        android:textSize="13sp"
+        android:backgroundTint="#9C27B0"
+        android:layout_marginBottom="8dp" />
+
+    <!-- 服务器配置 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="服务器配置"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="电脑IP地址"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etIp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:text="192.168." />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="端口 (默认8765)"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPort"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:text="8765" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp">
+
+        <Button
+            android:id="@+id/btnTestConnection"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="测试连接"
+            android:textSize="14sp"
+            android:backgroundTint="#4A90D9"
+            android:layout_marginEnd="6dp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="保存"
+            android:textSize="14sp"
+            android:backgroundTint="#52C41A"
+            android:layout_marginStart="6dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvConnectionStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="未连接"
+        android:textSize="13sp"
+        android:textColor="#FF6666"
+        android:layout_marginTop="8dp" />
+
+    <!-- 使用说明 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="使用说明"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1. 点「授予录音权限」→ 允许\n2. 点「开启无障碍服务」→ 找到变声键盘 → 开启\n3. PC端运行: python rvc_cloud_api.py\n4. 输入IP → 测试连接 → 保存\n5. 点「启用变声键盘」开启键盘\n6. 微信聊天切换键盘为「变声键盘」\n7. 长按「录音」说话松手，自动变声发送"
+        android:textSize="13sp"
+        android:textColor="#555"
+        android:lineSpacingExtra="4dp" />
+
+    <!-- 启用键盘 -->
+    <Button
+        android:id="@+id/btnEnableKeyboard"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="启用变声键盘"
+        android:textSize="15sp"
+        android:backgroundTint="#FF4D4F"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>
+</ScrollView>

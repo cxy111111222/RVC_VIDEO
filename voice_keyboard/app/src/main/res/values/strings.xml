@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">变声键盘</string>
+    <string name="keyboard_label">变声</string>
+    <string name="btn_connect">连接</string>
+    <string name="btn_disconnect">断开</string>
+    <string name="enter_ip_hint">服务器IP地址</string>
+    <string name="recording">录音中…</string>
+    <string name="stop_recording">停止录音</string>
+    <string name="processing">变声处理中…</string>
+    <string name="status_connected">已连接</string>
+    <string name="status_disconnected">未连接</string>
+    <string name="accessibility_service_desc">变声键盘需要无障碍权限：自动切换微信到语音模式，并长按「按住说话」发送变声语音条。请在无障碍设置中开启，并允许「模拟点击」权限（部分手机需要）。</string>
+</resources>

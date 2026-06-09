@@ -1,122 +1,128 @@
-# RVC Voice Changer - 官方实时变声工具
+# RVC Android 工具集
 
-基于 Retrieval-based Voice Conversion (RVC) 技术的高质量实时变声项目，支持微信/QQ通话变声、音频文件转换等功能。
+基于 [Retrieval-based Voice Conversion (RVC)](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI) 的 Android 配套客户端集合。通过手机连接 PC 端 RVC 服务，实现低延迟实时变声。
 
-## ✨ 功能特性
+## 项目组成
 
-### 🎤 实时变声
-- 低延迟实时麦克风变声（约 0.05-0.1 秒）
-- 支持 GPU 加速（NVIDIA CUDA）
-- 支持多种 F0 提取算法（Harvest、RMVPE、FCPE）
-- 音调偏移调节 (-16 ~ +16)
-- 性别因子/声线粗细调节
+| 项目 | 说明 |
+|------|------|
+| [android_rvc](android_rvc/) | 云端变声 App — 实时变声、录制分享、预设音色 |
+| [voice_keyboard](voice_keyboard/) | 语音键盘输入法 — 长按按键录音变声，松手发送语音消息 |
 
-### � 命令行变声
-- 支持批量音频文件转换
-- 支持多种音频格式（WAV、MP3、OGG等）
-- 详细的参数配置选项
+## 前置要求
 
-### 🔊 通话变声
-- 支持微信、QQ等通讯软件实时通话变声
-- 需要 VB-Audio Cable 虚拟声卡支持
+- **PC 端**：Windows / Linux / macOS，已安装 Python 与 RVC 环境
+- **网络**：手机与电脑处于同一局域网（WiFi）
+- **RVC API 服务**：在电脑上运行 `rvc_cloud_api.py`（端口默认 `8765`）
 
-## 🚀 快速开始
+## 快速开始
 
-### 环境要求
-- Python 3.9+
-- Windows 10/11
-- NVIDIA GPU（推荐，支持 CUDA）
-- VB-Audio Cable（用于通话变声）
+### 1. 启动 PC 端 API 服务
 
-### 安装步骤
-
-1. **安装 VB-Audio Cable（可选但推荐）**
-   ```
-   下载地址: https://vb-audio.com/Cable/
-   安装后会出现两个虚拟设备:
-   - CABLE Input (虚拟输入)
-   - CABLE Output (虚拟输出)
-   ```
-
-2. **启动虚拟环境**
-   ```bash
-   d:\333\rvc_venv\Scripts\activate
-   ```
-
-3. **启动实时变声 GUI**
-   ```bash
-   cd d:\333\rvc_official2
-   python gui_v1.py
-   ```
-
-4. **命令行变声**
-   ```bash
-   cd d:\333\rvc_official2
-   python tools\infer_cli.py --model_name 模型名.pth --input_path 输入文件.wav --opt_path 输出文件.wav
-   ```
-
-## 📖 使用指南
-
-### 实时变声配置
-
-1. **选择音频设备**
-   - 输入设备：选择你的麦克风
-   - 输出设备：选择扬声器或耳机
-
-2. **选择音色模型**
-   - 模型文件需放在 `assets/weights/` 目录
-   - 支持 `.pth` 格式的 RVC v2 模型
-
-3. **调整参数**
-   - Pitch（音调）：正数变高，负数变低
-   - Formant（性别因子）：调整声线粗细
-   - Index Rate：特征检索比例
-
-4. **启动变声**
-   - 点击开始按钮后即可实时变声
-
-### 通话变声配置
-
-1. 设置 RVC 输出到 `CABLE Input`
-2. 在微信/QQ 设置中选择 `CABLE Output` 作为麦克风
-3. 开始通话即可实现变声
-
-## 📁 项目结构
-
-```
-rvc_official2/
-├── gui_v1.py                # 实时变声 GUI（主入口）
-├── go-realtime-gui.bat      # 启动脚本
-├── assets/
-│   └── weights/             # 音色模型目录
-├── infer/
-│   └── lib/                 # RVC 推理库
-├── tools/
-│   └── infer_cli.py         # 命令行推理工具
-└── pth/                     # 备用模型目录
+```bash
+python rvc_cloud_api.py
 ```
 
-## 🛠️ 技术栈
+服务启动后会输出本机 IP 地址，例如 `http://192.168.1.100:8765`。
 
-- **框架**: FreeSimpleGUI (GUI)
-- **实时变声**: RVC (Retrieval-based Voice Conversion)
-- **音频处理**: sounddevice、pyworld、RMVPE
-- **向量搜索**: FAISS
-- **深度学习**: PyTorch、CUDA
+### 2. 构建并安装 Android 应用
 
-## 📝 注意事项
+#### android_rvc（云端变声 App）
 
-1. **延迟说明**: 实时变声会有约 0.05-0.1 秒延迟，GPU性能越好延迟越低
-2. **模型格式**: 仅支持 `.pth` 格式的 RVC v2 模型
-3. **设备选择**: 使用耳机可避免回声
-4. **VB-Cable**: 实现微信/QQ通话变声必须安装
+```bash
+cd android_rvc
+# Windows
+gradlew.bat assembleDebug
+# Linux / Mac
+./gradlew assembleDebug
+```
 
-## 📄 许可证
+APK 输出路径：`app/build/outputs/apk/debug/app-debug.apk`
 
-MIT License
+#### voice_keyboard（语音键盘）
 
----
+```bash
+cd voice_keyboard
+# Windows
+gradlew.bat assembleDebug
+# Linux / Mac
+./gradlew assembleDebug
+```
 
-**Enjoy Voice Changer! 🎤✨**
+安装后需在系统设置中启用并切换为该输入法。
 
-cd d:\333\rvc_official2 ; d:\333\rvc_venv\Scripts\python.exe gui_v1.py
+### 3. 连接使用
+
+1. 打开应用，输入电脑 IP 地址
+2. 点击「连接」验证服务可用
+3. 选择音色预设
+4. 开始实时变声或录音发送
+
+## 功能特性
+
+- **☁️ 云端实时变声**：音频采集后通过 HTTP 发送至 PC 端 RVC 推理，回传播放
+- **🎛️ 预设音色**：甜美女声、低沉男声、正太音、御姐音、机器人等多种预设
+- **📲 录制与分享**：录制变声音频并分享至微信等应用
+- **⌨️ 输入法模式**：语音键盘支持在任意输入场景下长按录音变声发送
+- **🔧 参数调节**：支持音调（Pitch）与性别因子（Formant）实时调整
+
+## 技术架构
+
+```
+┌─────────────┐      HTTP (WAV)      ┌─────────────────┐
+│ Android App │  ◄────────────────►  │  PC RVC API     │
+│ / Keyboard  │   POST /process      │  rvc_cloud_api  │
+└─────────────┘                      └─────────────────┘
+```
+
+- **音频采集**：Android `AudioRecord` / `AudioTrack`
+- **网络通信**：OkHttp + Multipart 上传 WAV 音频
+- **移动端推理**：当前版本依赖 PC 端进行模型推理（云端方案）
+- **模型格式**：支持 ONNX / TorchScript 转换（见 `convert_model.py`）
+
+## 项目结构
+
+```
+android_rvc/
+├── app/src/main/java/com/rvc/voicechanger/
+│   ├── MainActivity.kt          # 主界面
+│   ├── CloudRVCProcessor.kt     # 云端音频处理核心
+│   └── VoicePreset.kt           # 音色预设配置
+├── app/build.gradle
+├── convert_model.py             # RVC 模型转换脚本（ONNX / TorchScript）
+└── scripts/build_apk.bat        # Windows 一键构建脚本
+
+voice_keyboard/
+├── app/src/main/java/com/rvc/voicekeyboard/
+│   ├── VoiceKeyboardService.kt  # 输入法服务
+│   ├── CloudRVCClient.kt        # RVC HTTP 客户端
+│   ├── SettingsActivity.kt      # 设置界面
+│   └── VoiceAccessibilityService.kt
+└── app/build.gradle
+```
+
+## 模型转换
+
+如需将 PC 端 `.pth` 模型转换为移动端格式：
+
+```bash
+cd android_rvc
+python convert_model.py --model your_model.pth --output model.ptl --format torchscript
+```
+
+## 注意事项
+
+- 首次构建可能需要 10~20 分钟下载依赖
+- 确保手机与电脑在同一 WiFi 下，且防火墙未拦截端口 `8765`
+- 微信语音消息与通话无法直接接入第三方变声，需通过 App 录制后分享
+- `venv_rvc/` 与音频文件已被 `.gitignore` 排除，无需提交
+
+## 技术栈
+
+- **Android**：Kotlin、ViewBinding、OkHttp
+- **音频**：AudioRecord / AudioTrack（PCM 16bit, 16kHz, Mono）
+- **PC 端**：Python、RVC、ONNX Runtime / PyTorch
+
+## License
+
+仅供学习与研究使用，请遵守当地法律法规及 RVC 原始项目许可协议。
